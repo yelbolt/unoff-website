@@ -31,6 +31,16 @@ const agents: { logo: LogoId; x: number; y: string; tilt: number }[] = [
   aria-labelledby="supercharge-title"
 >
   <div class="mosaic__grid supercharge__grid">
+    <div class="mosaic__title supercharge__title title-card">
+      <h2
+        class="t-section-title"
+        id="supercharge-title"
+      >
+        {supercharge.title}
+      </h2>
+      <p class="t-accent">{supercharge.intro}</p>
+    </div>
+
     <FeatureCard
       title={cors.title}
       text={cors.text}
@@ -77,16 +87,6 @@ const agents: { logo: LogoId; x: number; y: string; tilt: number }[] = [
         </div>
       </div>
     </FeatureCard>
-
-    <div class="mosaic__title title-card">
-      <h2
-        class="t-section-title"
-        id="supercharge-title"
-      >
-        {supercharge.title}
-      </h2>
-      <p class="t-accent">{supercharge.intro}</p>
-    </div>
 
     <FeatureCard
       title={skills.title}
@@ -159,6 +159,20 @@ const agents: { logo: LogoId; x: number; y: string; tilt: number }[] = [
 <style>
   .supercharge__grid {
     --mosaic-columns: 2;
+  }
+
+  /* First in the DOM so it leads on small screens; top right on desktop, as in Figma. */
+  @media (min-width: 1024px) {
+    .supercharge__title {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 1023.98px) {
+    .supercharge__grid > :global(.feature:last-child) {
+      grid-column: 1 / -1;
+    }
   }
 
   /* Two orbits around the unoff mark, taller than the frame on purpose: the
