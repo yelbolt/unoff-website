@@ -113,6 +113,22 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
 
 const privacy = `<a href="${links.privacy}" target="_blank" rel="noopener">Privacy Policy</a>`
 
+/**
+ * "Continue without accepting" lives in the modal footer. The lib only binds
+ * its `data-cc` buttons inside the modal body (and the ones in the page at
+ * run() time), so a `data-cc` button in the footer never gets a listener.
+ * Delegate the click ourselves: same outcome as "Reject all".
+ */
+document.addEventListener('click', (e) => {
+  const target = e.target
+  if (!(target instanceof Element)) return
+  if (!target.closest('#cc-main [data-consent="continue"]')) return
+  e.preventDefault()
+  CookieConsent.acceptCategory([])
+  CookieConsent.hidePreferences()
+  CookieConsent.hide()
+})
+
 void CookieConsent.run({
   autoClearCookies: true,
   guiOptions: {
@@ -153,7 +169,7 @@ void CookieConsent.run({
           acceptAllBtn: 'Accept all',
           acceptNecessaryBtn: 'Reject all',
           showPreferencesBtn: 'Customize',
-          footer: `<button type="button" class="consent-link" data-cc="accept-necessary">Continue without accepting</button>${privacy}`,
+          footer: `<button type="button" class="consent-link" data-consent="continue">Continue without accepting</button>${privacy}`,
         },
         preferencesModal: {
           title: 'Cookie preferences',
